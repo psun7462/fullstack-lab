@@ -1,10 +1,10 @@
-# fullstack-lab
+﻿# fullstack-lab
 
 一个项目，逐步演进：单体全栈 → 缓存/代理 → 高并发秒杀 → 微服务 → K8s。
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
-| Day 1 | Vue + Spring Boot + MySQL + docker-compose → [架构说明](docs/day1-architecture.md) | ✅ |
+| Day 1 | Vue + Spring Boot + MySQL + docker-compose → [架构](docs/day1-architecture.md) · [链路与概念](docs/day1-concepts.md) | ✅ |
 | Day 2 | Nginx + Redis | ⬜ |
 | Day 3-4 | 秒杀：压测 / Redis 预扣库存 / MQ / 限流 | ⬜ |
 | Day 5-7 | 微服务：Gateway / Nacos / Feign / Sentinel / SkyWalking | ⬜ |
