@@ -1,0 +1,48 @@
+# 一条命令启动整个系统：docker compose up -d --build
+# 访问 http://localhost:8000
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: lab
+      MYSQL_USER: lab
+      MYSQL_PASSWORD: lab123
+      TZ: Asia/Shanghai
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"            # 暴露给宿主机，方便你用 DBeaver/Navicat 直接看表
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./deploy/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: mysql           # 服务名即主机名
+      DB_USER: lab
+      DB_PASSWORD: lab123
+      DB_NAME: lab
+      JWT_SECRET: please-change-this-secret-in-production-32b
+      TZ: Asia/Shanghai
+    ports:
+      - "8080:8080"            # 暴露出来便于直接 curl 调试；生产环境不应暴露
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:

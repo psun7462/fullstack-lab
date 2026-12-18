@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # 本地运行默认连 localhost；在 docker-compose 里通过环境变量改成 mysql 容器名
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:lab}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: ${DB_USER:lab}
+    password: ${DB_PASSWORD:lab123}
+  jpa:
+    hibernate:
+      ddl-auto: none        # 表结构由 deploy/mysql/init.sql 管理，便于你直接读 SQL
+    show-sql: true          # 控制台打印 SQL，观察 "一个请求触发了哪些 SQL"
+    open-in-view: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-32bytes}
+    expire-hours: 24
