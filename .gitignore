@@ -1,0 +1,22 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Frontend
+node_modules/
+dist/
+
+# Backend (Java)
+target/
+build/
+.gradle/
+*.class
+*.log
+
+# Env / data
+.env
+*.local
+data/
